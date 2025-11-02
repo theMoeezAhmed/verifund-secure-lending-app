@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-md mx-auto bg-white shadow-md rounded-lg p-8">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-6">Update Your Profile</h2>
+    <form method="POST" action="">
+        <!-- CSRF Token -->
+        {{ form.hidden_tag() }}
+        
+        <div class="mb-4">
+            {{ form.username.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+            {% if form.username.errors %}
+                {{ form.username(class="w-full px-3 py-2 border border-red-500 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300") }}
+                <div class="text-red-500 text-xs italic mt-1">
+                    {% for error in form.username.errors %}<span>{{ error }}</span>{% endfor %}
+                </div>
+            {% else %}
+                {{ form.username(class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-300") }}
+            {% endif %}
+        </div>
+
+        <div class="mb-6">
+            {{ form.email.label(class="block text-gray-700 text-sm font-bold mb-2") }}
+            {% if form.email.errors %}
+                {{ form.email(class="w-full px-3 py-2 border border-red-500 rounded-md focus:outline-none focus:ring-2 focus:ring-red-300") }}
+                <div class="text-red-500 text-xs italic mt-1">
+                    {% for error in form.email.errors %}<span>{{ error }}</span>{% endfor %}
+                </div>
+            {% else %}
+                {{ form.email(class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-300") }}
+            {% endif %}
+        </div>
+
+        <div>
+            {{ form.submit(class="w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:shadow-outline") }}
+        </div>
+    </form>
+</div>
+{% endblock content %}
